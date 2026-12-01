@@ -73,7 +73,7 @@ STRINGS.pl = {
   "source.qualifying": "Z kwalifikacji",
   "source.qualifying.hint": "Kolejność według oficjalnego wyniku kwalifikacji. Kary zostaną uwzględnione, gdy pojawi się oficjalna kolejność startowa.",
   "source.openf1": "Z kwalifikacji (OpenF1)",
-  "source.openf1.hint": "Kolejność z kwalifikacji w OpenF1; oficjalne źródło jeszcze jej nie podało.",
+  "source.openf1.hint": "Kolejność z kwalifikacji w OpenF1. Oficjalne źródło jeszcze jej nie podało.",
   "source.expected_practice": "Przewidywane pola (z treningami)",
   "source.expected_practice.hint": "Kwalifikacje jeszcze się nie odbyły: kolejność łączy ostatnie straty kierowców w kwalifikacjach z ich najlepszym okrążeniem w treningach tego weekendu. Zaktualizuje się sama po kwalifikacjach.",
   "source.expected": "Przewidywane pola",
@@ -100,7 +100,7 @@ STRINGS.pl = {
   "place.3": "3. miejsce",
   "pod.from": ({ place, grid }) => `${place} · start z P${grid}`,
   "pod.chance": "szansa na podium",
-  "order.pos": "Poz.",
+  "order.pos": "Meta",
   "order.driver": "Kierowca",
   "order.team": "Zespół",
   "order.prob": "Szansa na podium",
@@ -145,9 +145,9 @@ STRINGS.pl = {
   "champ.left": ({ races, sprints }) => `zostało: ${races} ${plural(races, ["wyścig", "wyścigi", "wyścigów"])}` +
     (sprints ? ` + ${sprints} ${plural(sprints, ["sprint", "sprinty", "sprintów"])}` : ""),
   "champ.done": "sezon zakończony",
-  "champ.summary": ({ sims }) => `${sims} symulowanych sezonów od dzisiejszej klasyfikacji. Każdy wyścig korzysta z przewidywanych pól startowych i szans z modelu; `,
-  "champ.sprints": "sprinty są liczone z tych samych szans.",
-  "champ.no_sprints": "nie udało się sprawdzić weekendów ze sprintem, więc sprinty są pominięte.",
+  "champ.summary": ({ sims }) => `${sims} symulowanych sezonów od dzisiejszej klasyfikacji. Każdy wyścig korzysta z przewidywanych pól startowych i szans z modelu. `,
+  "champ.sprints": "Sprinty są liczone z tych samych szans.",
+  "champ.no_sprints": "Nie udało się sprawdzić weekendów ze sprintem, więc sprinty są pominięte.",
   "champ.final": "Nie zostały żadne wyścigi: to końcowa klasyfikacja.",
   "champ.now": "Teraz",
   "champ.driver": "Kierowca",
@@ -181,20 +181,20 @@ STRINGS.pl = {
   <p>Pozostawiony sam sobie model zmieniał kolejność startową mniej więcej co drugi wyścig
   i miał rację w 43% przypadków, a gdyby zostawił kolejność w spokoju, miałby ją w 57%.
   Jego sprzeciwy były gorsze niż bezużyteczne. Dlatego każda ocena jest teraz łączona,
-  w skali log-odds, z rzeczywistą skutecznością danego pola startowego; model wciąż
+  w skali log-odds, z rzeczywistą skutecznością danego pola startowego. Model wciąż
   przesuwa bolid, ale tylko proporcjonalnie do tego, jak mocno się nie zgadza. Waga
   tego połączenia jest mierzona na sezonach, których model nie widział, a nie dobierana ręcznie.</p>
 
   <h3>Co kończy wyścig</h3>
   <p>W każdym symulowanym wyścigu osobno losowana jest awaria i osobno wypadek. Awaria
-  zależy od bolidu; wypadek od kierowcy, od konkretnego toru i głównie od tego, czy jedzie
+  zależy od bolidu, a wypadek od kierowcy, od konkretnego toru i głównie od tego, czy jedzie
   w części stawki walczącej o pozycje. Dlatego Monako i Zandvoort dają temu samemu
   kierowcy bardzo różne szanse na dojechanie do mety.</p>
 
   <h3>Na co patrzy model</h3>
-  <p>Pole startowe i strata w kwalifikacjach; ostatnia forma kierowcy, niezawodność
-  i bilans z partnerem z zespołu; tempo bolidu i to, jak często staje na podium; historia
-  kierowcy na <em>tym</em> torze; oraz to, co sam tor zwykle robi z wyścigiem: jak bardzo
+  <p>Pole startowe i strata w kwalifikacjach, ostatnia forma kierowcy, niezawodność
+  i bilans z partnerem z zespołu, tempo bolidu i to, jak często staje na podium, historia
+  kierowcy na <em>tym</em> torze oraz to, co sam tor zwykle robi z wyścigiem: jak bardzo
   miesza kolejność, jak często pole position kończy się wygraną, ile bolidów odpada.
   Najważniejsze cechy w tej chwili:</p>
   <ul>${imp}</ul>
@@ -234,4 +234,77 @@ STRINGS.pl = {
   "notfound.home": "Przejdź do prognoz",
   "meta.title": "Race Predictor - prognozy podium F1 na każde Grand Prix",
   "meta.race": ({ race }) => `${race}: prognoza podium · Race Predictor`,
+  "order.sorted": "Kolejność według przewidywanego miejsca na mecie, nie według szansy na podium.",
+  "feature.grid": "Pole startowe",
+  "feature.grid_norm": "Pole startowe względem wielkości stawki",
+  "feature.quali_position": "Miejsce w kwalifikacjach",
+  "feature.quali_gap_pct": "Strata do pole w kwalifikacjach (%)",
+  "feature.reached_q3": "Awans do Q3",
+  "feature.grid_penalty": "Kara na polach startowych",
+  "feature.pit_lane_start": "Start z alei serwisowej",
+  "feature.grid_podium_prior": "Skuteczność podium z tego pola",
+  "feature.grid_win_prior": "Skuteczność wygranej z tego pola",
+  "feature.grid_podium_prior_here": "Skuteczność podium z tego pola na tym torze",
+  "feature.drv_form_pos": "Ostatnie miejsca kierowcy na mecie",
+  "feature.drv_form_pos_norm": "Ostatnie miejsca kierowcy względem stawki",
+  "feature.drv_form_podium_rate": "Ostatnia skuteczność podium kierowcy",
+  "feature.drv_form_win_rate": "Ostatnia skuteczność wygranych kierowcy",
+  "feature.drv_form_points_rate": "Ostatnia skuteczność punktowania kierowcy",
+  "feature.drv_form_dnf_rate": "Ostatni odsetek nieukończonych wyścigów kierowcy",
+  "feature.drv_form_grid": "Ostatnie pola startowe kierowcy",
+  "feature.drv_form_gain": "Ostatnio zyskiwane pozycje w wyścigu",
+  "feature.drv_form_quali_gap": "Ostatnia strata kierowcy w kwalifikacjach",
+  "feature.drv_beat_teammate_rate": "Jak często kierowca wyprzedza partnera z zespołu",
+  "feature.drv_quali_vs_teammate": "Strata do partnera w kwalifikacjach",
+  "feature.drv_career_races": "Liczba startów w karierze",
+  "feature.drv_career_podium_rate": "Skuteczność podium w karierze",
+  "feature.drv_season_points_norm": "Punkty kierowcy w sezonie",
+  "feature.drv_season_rank": "Miejsce kierowcy w klasyfikacji",
+  "feature.drv_season_podium_rate": "Skuteczność podium kierowcy w sezonie",
+  "feature.drv_wet_podium_rate": "Skuteczność podium kierowcy w deszczu",
+  "feature.drv_wet_gain": "Pozycje zyskiwane przez kierowcę w deszczu",
+  "feature.team_form_pos": "Ostatnie miejsca bolidu na mecie",
+  "feature.team_form_podium_rate": "Ostatnia skuteczność podium bolidu",
+  "feature.team_form_points_rate": "Ostatnia skuteczność punktowania bolidu",
+  "feature.team_form_dnf_rate": "Ostatni odsetek awarii bolidu",
+  "feature.team_form_quali_gap": "Ostatnia strata bolidu w kwalifikacjach",
+  "feature.team_form_best_pos": "Ostatni najlepszy wynik bolidu",
+  "feature.team_season_points_norm": "Punkty zespołu w sezonie",
+  "feature.team_season_rank": "Miejsce zespołu w klasyfikacji",
+  "feature.team_car_rank_est": "Szacowane miejsce bolidu w rankingu tempa",
+  "feature.drv_track_races": "Starty kierowcy na tym torze",
+  "feature.drv_track_avg_pos": "Średnie miejsce kierowcy na tym torze",
+  "feature.drv_track_podium_rate": "Skuteczność podium kierowcy na tym torze",
+  "feature.drv_track_best_pos": "Najlepszy wynik kierowcy na tym torze",
+  "feature.drv_track_gain": "Pozycje zyskiwane przez kierowcę na tym torze",
+  "feature.team_track_avg_pos": "Średnie miejsce zespołu na tym torze",
+  "feature.drv_track_vs_form": "Kierowca na tym torze względem zwykłej formy",
+  "feature.circuit_volatility": "Jak bardzo tor miesza kolejność",
+  "feature.circuit_dnf_rate": "Odsetek nieukończonych wyścigów na torze",
+  "feature.circuit_grid_stickiness": "Jak mocno wynik trzyma się pól startowych",
+  "feature.circuit_pole_win_rate": "Jak często pole position wygrywa",
+  "feature.circuit_laps": "Liczba okrążeń",
+  "feature.circuit_distance_km": "Dystans wyścigu",
+  "feature.tyre_degradation": "Zużycie opon",
+  "feature.track_difficulty": "Trudność toru",
+  "feature.is_street": "Tor uliczny",
+  "feature.is_wet": "Mokry wyścig",
+  "feature.field_size": "Liczba bolidów",
+  "feature.round_norm": "Moment sezonu",
+  "feature.driver_age": "Wiek kierowcy",
+  "feature.era_races": "Wyścigi w obecnej erze przepisów",
+  "feature.pace_rank_in_field": "Miejsce w stawce pod względem tempa",
+  "feature.form_rank_in_field": "Miejsce w stawce pod względem formy",
+  "feature.grid_minus_pace_rank": "Pole startowe względem tempa",
+  "feature.cars_ahead_faster": "Szybsze bolidy startujące z przodu",
+  "feature.cars_ahead_slower": "Wolniejsze bolidy startujące z przodu",
+  "feature.field_pace_spread": "Rozrzut tempa w stawce",
+  "feature.team_best_grid": "Najlepsze pole startowe zespołu",
+  "feature.grid_vs_teammate": "Pole startowe względem partnera z zespołu",
+  "feature.quali_gap_to_best_rival": "Strata do najlepszego rywala w kwalifikacjach",
+  "feature.fp_best_gap_pct": "Strata najlepszego okrążenia w treningach (%)",
+  "feature.fp_longrun_gap_pct": "Strata tempa na długich przejazdach w treningach (%)",
+  "feature.fp_team_longrun_gap_pct": "Strata tempa zespołu na długich przejazdach (%)",
+  "feature.fp_best_rank": "Miejsce najlepszego okrążenia w treningach",
+  "feature.fp_longrun_rank": "Miejsce tempa na długich przejazdach",
 };

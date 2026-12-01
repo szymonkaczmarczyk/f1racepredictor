@@ -1,4 +1,4 @@
-# Race Predictor — model and data
+# Race Predictor - model and data
 
 Technical notes behind the predictions: where the data comes from, every feature, how the model is trained and validated, what was tried and rejected, how the race is simulated, and the honest limits. The project overview, setup and screenshots are in the [README](../README.en.md) (Polish version: [README.md](../README.md)).
 
@@ -36,41 +36,41 @@ peek at the future, validation walks forward one season at a time.
 ## Feature engineering
 
 72 features, built in a single chronological pass. A row for race *R* can only
-ever see races before *R* — the store emits features first and folds in that
+ever see races before *R* - the store emits features first and folds in that
 race's own result afterwards, which is what makes the validation honest.
 
-**Grid and qualifying** — grid slot (raw and normalised to field size),
+**Grid and qualifying** - grid slot (raw and normalised to field size),
 qualifying position, percentage gap to pole, whether they reached Q3, any grid
 penalty (grid minus qualifying position), pit lane starts.
 
-**Driver form** — decayed means of finishing position, podium and win rate,
+**Driver form** - decayed means of finishing position, podium and win rate,
 points rate, DNF rate, average grid, places gained, qualifying gap, and the rate
 of beating their own team mate. Career starts and career podium rate, shrunk
 towards a prior so one podium from one start does not read as a 100% record.
 
-**Team pace** — the same treatment for the car: finishing position, podium rate,
+**Team pace** - the same treatment for the car: finishing position, podium rate,
 points rate, reliability, qualifying gap (the cleanest read on raw car speed),
 best finisher per race, and an estimated pace rank against the other teams still
 racing (teams that have left the sport drop out of it after three races).
 
-**Driver × circuit** — how this driver has actually gone *here*: starts, average
+**Driver × circuit** - how this driver has actually gone *here*: starts, average
 and best finish, podium rate, places gained, plus `drv_track_vs_form`, which is
 their record here relative to their record everywhere. Negative means they
 over-perform at this track. The team's record at the circuit sits alongside it.
 
-**Circuit character** — measured, not assumed: how much the order shuffles
+**Circuit character** - measured, not assumed: how much the order shuffles
 (`circuit_volatility`), how often a top-three grid slot converts to a podium,
 how often pole wins, the retirement rate, the scheduled lap count (the median of
-the last three visits, not the laps actually run — a race cut short would
+the last three visits, not the laps actually run - a race cut short would
 otherwise describe its own ending) and race distance, plus the difficulty and
 tyre-degradation indices.
 
-**Conditions** — `is_wet`, and a driver's own wet-weather record.
+**Conditions** - `is_wet`, and a driver's own wet-weather record.
 
-**Regulation era** — `era_races`, how many races into the current set of
+**Regulation era** - `era_races`, how many races into the current set of
 technical rules the sport is (see below).
 
-**Practice pace** (2018 on) — from that weekend's FP1–FP3: each driver's best
+**Practice pace** (2018 on) - from that weekend's FP1–FP3: each driver's best
 lap, their long-run pace (the median lap of their quickest stint of five or more
 green-flag laps, cool-down laps dropped) and their team's best long run, each as
 a percentage off the best in the field, plus where the best lap and the long run
@@ -78,15 +78,15 @@ rank in this field. Practice runs before the race, so it is fair game.
 Walk-forward, adding it improved every probability score in the shipped pipeline
 (log loss 0.2156 → 0.2148, win Brier 0.0306 → 0.0302) while the ranking metrics
 stayed level; on the raw podium head it lifted winner accuracy by five points,
-most of which the anchoring to grid order absorbs. Practice laps are noisy —
-fuel loads and programmes are unknown — which is why the long run is a median
+most of which the anchoring to grid order absorbs. Practice laps are noisy -
+fuel loads and programmes are unknown - which is why the long run is a median
 and only one input among many.
 
-**Relative to the field** — a podium is not won in isolation, it is won against
+**Relative to the field** - a podium is not won in isolation, it is won against
 the other nineteen cars. Scoring each entry independently misses that entirely:
 P5 behind three dominant cars is a very different proposition from P5 in a season
 where six teams can win. So each entry is also described relative to the grid it
-is actually on — the rank of its car's pace and its driver's form within *this*
+is actually on - the rank of its car's pace and its driver's form within *this*
 field, how far the grid slot sits from where the car's pace says it belongs, how
 many cars ahead are in quicker machinery (the ones you will not pass) versus
 slower (the places you can take), how spread out the field is, the team's best
@@ -103,8 +103,8 @@ driver's record at a given circuit. This is the direct answer to "a 2005 result
 should not carry the same weight as a 2025 one".
 
 **Weather is measured, not read back out of the race.** Ergast carries no weather
-data. An earlier version recovered it from race pace — each race's winning pace
-compared with the circuit's norm — and `is_wet` ranked as the second most useful
+data. An earlier version recovered it from race pace - each race's winning pace
+compared with the circuit's norm - and `is_wet` ranked as the second most useful
 feature. That was a leak: the index was computed from the race it described, so
 a safety car, a red flag or a race cut short told that race's own training row
 how it had gone. Now every race gets the rain measured by the ERA5 reanalysis
@@ -114,7 +114,7 @@ forecast can know in advance, and it is the same quantity the app feeds in from
 the Open-Meteo forecast for the next race. 9% of races since 1996 come out wet.
 
 Measured walk-forward, dropping the leak cost about 0.004 of log loss on the
-podium head alone — the honest price of the pace index having peeked — while
+podium head alone - the honest price of the pace index having peeked - while
 measured rain picked the winner better than either the pace index or no weather
 at all. ERA5 is coarse and misses some local downpours (the 2007 Nürburgring
 cloudburst barely registers); `scripts/02_build_features.py --wet-source pace`
@@ -133,7 +133,7 @@ accuracy from 34% to 44%.
 
 ## The model
 
-`HistGradientBoostingClassifier` (scikit-learn), log loss, no early stopping —
+`HistGradientBoostingClassifier` (scikit-learn), log loss, no early stopping -
 sklearn's built-in early stopping carves out a *random* validation slice, which
 leaks the future into a time series.
 
@@ -143,7 +143,7 @@ Three heads share the feature matrix: **podium** (the headline), **win**, and
 ### Making the three heads agree
 
 They are separate models, so nothing stops the win head claiming a driver has a
-67% chance of winning while the podium head gives the same driver 46% — which
+67% chance of winning while the podium head gives the same driver 46% - which
 cannot be true, because every win is a podium. Left alone it also scrambles the
 displayed order: the car with the best podium chance ends up listed third.
 
@@ -157,8 +157,8 @@ ranking always agrees with the probabilities printed next to it.
 ### What was tried and rejected
 
 Monotonic constraints looked like an obvious win. Some relationships in this
-sport are not in question — a car starting further back is not *more* likely to
-reach the podium, all else equal — so pinning ~40 features to their known
+sport are not in question - a car starting further back is not *more* likely to
+reach the podium, all else equal - so pinning ~40 features to their known
 direction should stop the model inventing wiggles from thin slices of history.
 
 Measured under the walk-forward protocol, it made things **worse**: about three
@@ -204,13 +204,13 @@ No random splits. For each season *S*, the model trains on every season before
 
 Reported per season:
 
-- **ROC AUC, log loss, Brier** — how good the podium probabilities are, plus the
+- **ROC AUC, log loss, Brier** - how good the podium probabilities are, plus the
   Brier score of the win and points probabilities. All of them are scored on the
   final, simulated numbers the app displays.
-- **podium@3** — of the three podium slots, how many the model's top three called.
-- **exact** — how often all three were right (in any order).
-- **winner** — how often the top-ranked driver won.
-- **grid@3 / pole** — the same measures for the naive baselines: read the podium
+- **podium@3** - of the three podium slots, how many the model's top three called.
+- **exact** - how often all three were right (in any order).
+- **winner** - how often the top-ranked driver won.
+- **grid@3 / pole** - the same measures for the naive baselines: read the podium
   off the top three grid slots, and the win off pole. Plus the **lift** over them.
 
 Those baseline columns are what keep everybody honest. A model with a beautiful
@@ -229,11 +229,11 @@ races:
 
 | | model | leaky version | baseline |
 | --- | --- | --- | --- |
-| ROC AUC | 0.939 | 0.941 | — |
-| log loss (podium) | **0.213** | 0.214 | — |
-| Brier (podium) | **0.065** | 0.066 | — |
-| Brier (win) | **0.030** | 0.036 | — |
-| Brier (points) | **0.155** | 0.186 | — |
+| ROC AUC | 0.939 | 0.941 | - |
+| log loss (podium) | **0.213** | 0.214 | - |
+| Brier (podium) | **0.065** | 0.066 | - |
+| Brier (win) | **0.030** | 0.036 | - |
+| Brier (points) | **0.155** | 0.186 | - |
 | podium@3 | **0.697** | 0.698 | 0.689 (grid order) |
 | exact podium | **0.300** | 0.285 | 0.281 |
 | winner | **0.558** | 0.544 | 0.543 (pole) |
@@ -250,13 +250,13 @@ points probabilities are much better calibrated (see `calibration` in
 few points of what actually happened).
 
 The re-tuning (`scripts/04_tune.py --preset current --ensemble`) compared a
-dozen configurations walk-forward and settled on a more regularised model — at
-least 60 rows per leaf and 400 boosting rounds instead of 40 and 500 — which
+dozen configurations walk-forward and settled on a more regularised model - at
+least 60 rows per leaf and 400 boosting rounds instead of 40 and 500 - which
 improved every metric at once. It was chosen on the same seasons it is scored on
 here, so a little of that gain may be luck of the draw.
 
 Read the result honestly. The model edges grid order on naming the podium and
-the exact podium, and pole on picking the winner by about four races in 267 —
+the exact podium, and pole on picking the winner by about four races in 267 -
 margins inside the noise. It does not beat the grid at naming names. Where it
 genuinely adds something the baseline cannot is calibrated probabilities: grid
 order gives you a list, not a probability.
@@ -272,14 +272,14 @@ a start outside the top three converts          5.6% of the time
 
 Every time the model promotes a car into its predicted top three, it drops one
 with a 68% claim in favour of one whose base rate is 6%. Those promotions come
-off 37.5% of the time — six times the base rate, so the model is picking the
-right candidates — but 37.5% still loses to 62%. Overriding grid order is a bet
+off 37.5% of the time - six times the base rate, so the model is picking the
+right candidates - but 37.5% still loses to 62%. Overriding grid order is a bet
 that has to be nearly right just to break even, and the model only makes it 0.44
 times a race.
 
 And the reason it cannot be made more right: when a top-three starter *does* miss
 the podium, **70% of the time they finished the race.** They were beaten on pace,
-strategy or a start. Only 20% is a mechanical failure and 8% an incident — the
+strategy or a start. Only 20% is a mechanical failure and 8% an incident - the
 parts a model has any hope of anticipating from reliability history. The rest is
 not sitting in the data waiting to be found.
 
@@ -294,7 +294,7 @@ were measured on a feature set that no longer exists and have been removed.
 
 Regularisation was not enough on its own. Re-running the diagnostic settled it:
 the model overrode grid order 0.43 times a race and was right **42.9%** of the
-time, against the **57%** it would have scored by leaving the order alone — and
+time, against the **57%** it would have scored by leaving the order alone - and
 its confidence did not separate the good overrides from the bad, the most
 confident bucket hitting only 41%. The overrides were not a wash, they were a
 loss.
@@ -307,14 +307,14 @@ logit(p) = w · logit(p_model) + (1 − w) · logit(p_grid_slot)
 ```
 
 At `w = 1` nothing changes; at `w = 0` the model is ignored. The weight is
-measured, not chosen — fitted on the walk-forward predictions, every one of them
+measured, not chosen - fitted on the walk-forward predictions, every one of them
 made on a season the model had never seen. It lands at 0.45 for the podium head,
 0.30 for the win head and 0.75 for points: against the grid, the model is worth
 between a third and a half of a vote on who reaches the podium.
 
 One detail mattered more than expected. Fitting those weights on podium accuracy
 seemed natural and measured worse: it drove the points head's weight to zero,
-discarding the model entirely, and cost five points of winner accuracy — a podium
+discarding the model entirely, and cost five points of winner accuracy - a podium
 metric says nothing about who wins or who scores. Judging each head by Brier
 score on its own target fixed both, at identical podium accuracy.
 
@@ -367,7 +367,7 @@ points strengths. The strengths are calibrated so the simulated marginals match
 all three heads at once.
 
 An earlier version had one pace number per car, calibrated to the podium head
-only, plus a fixed amount of race noise — so the win and points heads were
+only, plus a fixed amount of race noise - so the win and points heads were
 trained, blended and then silently ignored, and every win probability on screen
 was really a by-product of that noise constant. It was badly overconfident: when
 it gave the favourite 87% to win, the favourite won 52% of the time. Measured
@@ -375,8 +375,8 @@ walk-forward over 264 races, the stage-wise version cut the Brier score of the
 win probabilities by 16% and of the points probabilities by 16%, left the podium
 probabilities where they were, and picked the winner more often (0.519 → 0.534).
 
-The validation now scores these final, simulated probabilities — the ones the
-app displays — for all three outcomes, and prints a calibration table for each
+The validation now scores these final, simulated probabilities - the ones the
+app displays - for all three outcomes, and prints a calibration table for each
 (`calibration` in `models/validation_report.json`).
 
 Each simulated race also rolls for retirement, with the two causes separated:
@@ -391,8 +391,8 @@ and 1.1% at Zandvoort.
 ## Staying in step with the real calendar
 
 The calendar is not "the first race without results" any more; it is read off
-the clock. Every race gets a status — `completed`, `upcoming`, `in_progress`,
-`awaiting_results` (run, but the feed has not caught up) or `cancelled` — and the
+the clock. Every race gets a status - `completed`, `upcoming`, `in_progress`,
+`awaiting_results` (run, but the feed has not caught up) or `cancelled` - and the
 next race is the first one whose start time is still ahead. A race whose date
 has passed without results no longer blocks the calendar.
 
@@ -440,7 +440,7 @@ has passed without results no longer blocks the calendar.
 - **Grid position dominates, and this model does not beat it at picking names.**
   Most of what decides a podium is decided on Saturday. What the model adds is
   calibrated probability, reliability risk, circuit affinity and wet-weather
-  handling — not overturning qualifying.
+  handling - not overturning qualifying.
 - **The most useful features are not the exotic ones.** Permutation importance
   puts grid position first and "how many cars ahead of you are in quicker
   machinery" second, followed by the championship order and the qualifying gap to

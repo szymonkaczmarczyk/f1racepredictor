@@ -64,7 +64,7 @@ function setMapLoading(loading) {
 
 function resultsSkeleton() {
   const pod = `<div class="pod pod-skeleton" aria-hidden="true"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-number"></span></div>`;
-  const row = `<div class="order-row skeleton-row" aria-hidden="true"><span class="skeleton skeleton-box"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line short"></span></div>`;
+  const row = `<div class="order-row skeleton-row" aria-hidden="true"><span class="skeleton skeleton-box"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line short"></span></div>`;
   $("podium").innerHTML = pod.repeat(3);
   $("order").innerHTML = row.repeat(6);
 }
@@ -444,7 +444,7 @@ function renderResults(res) {
     .join("");
 
   const head = `<div class="order-row head">
-      <span>${t("order.pos")}</span><span>${t("order.driver")}</span><span>${t("order.team")}</span>
+      <span title="${esc(t("order.sorted"))}">${t("order.pos")}</span><span>${t("order.driver")}</span>
       <span>${t("order.prob")}</span><span>${t("order.podium")}</span><span>${t("order.win")}</span><span>${t("order.dnf")}</span>
     </div>`;
   const best = Math.max(...res.entries.map((e) => e.p_podium), 0.01);
@@ -456,16 +456,16 @@ function renderResults(res) {
       const line = t("order.line", { grid: e.grid, finish: e.expected_finish }) + range + slot + actualText(e);
       return `<div class="order-row" style="${teamStyle(e.constructor_id)}">
           <span class="order-pos">${e.expected_position}</span>
-          <span class="order-name"><b>${esc(e.name)}${driverCode(e.driver_id) ? `<em>${esc(driverCode(e.driver_id))}</em>` : ""}</b><small>${esc(line)}</small></span>
-          <span class="order-team">${esc(e.team_name)}</span>
+          <span class="order-name"><b>${esc(e.name)}${driverCode(e.driver_id) ? `<em>${esc(driverCode(e.driver_id))}</em>` : ""}</b><span class="order-team">${esc(e.team_name)}</span></span>
           <span class="bar"><i style="width:${((e.p_podium / best) * 100).toFixed(1)}%"></i></span>
           <span class="order-num">${pct(e.p_podium, 1)}</span>
           <span class="order-num"><small>${pct(e.p_win, 1)}</small></span>
           <span class="order-num" title="${esc(dnfBreakdown(e))}"><small>${pct(e.p_dnf || 0, 0)}</small></span>
-        </div>
-        ${notes ? `<div class="order-notes">${notes}</div>` : ""}`;
+          <span class="order-detail"><small>${esc(line)}</small>${notes ? `<span class="order-notes">${notes}</span>` : ""}</span>
+        </div>`;
     })
     .join("");
+  $("order-hint").textContent = t("order.sorted");
 }
 
 
@@ -597,17 +597,22 @@ function renderChampionship(res) {
     ? t("champ.summary", { sims: res.sims.toLocaleString(locale()) }) +
       (res.sprints_known ? t("champ.sprints") : t("champ.no_sprints"))
     : t("champ.final");
-  $("champ-drivers").innerHTML = champTable(res.drivers.slice(0, 10), t("champ.driver"), (r) =>
+  const teamsShown = res.teams.filter(inChampionship).length;
+  $("champ-drivers").innerHTML = champTable(res.drivers.slice(0, Math.max(10, teamsShown)), t("champ.driver"), (r) =>
     `${esc(r.name)}${r.team_name ? `<small>${esc(r.team_name)}</small>` : ""}`);
   $("champ-teams").innerHTML = champTable(res.teams, t("champ.team"), (r) => esc(r.name));
   $("champ-tables").hidden = false;
+}
+
+function inChampionship(r) {
+  return r.points_now > 0 || r.expected_points > 0;
 }
 
 function champTable(rows, title, label) {
   const best = Math.max(...rows.map((r) => r.p_title), 0.01);
   const head = `<div class="champ-row head"><span>${t("champ.now")}</span><span>${title}</span><span>${t("champ.expected")}</span><span>${t("champ.title_col")}</span><span></span></div>`;
   return head + rows
-    .filter((r) => r.points_now > 0 || r.expected_points > 0)
+    .filter(inChampionship)
     .map((r) => `<div class="champ-row" style="${teamStyle(r.team_id || r.id)}">
         <span class="order-num">${r.points_now.toFixed(0)}</span>
         <span class="order-name"><b>${label(r)}</b></span>
@@ -721,7 +726,10 @@ async function renderAbout(withRecord = true) {
       <td>${pct(v.winner_top1_rate, 0)}</td><td>${pct(v.baseline_winner_top1_rate, 0)}</td></tr>`)
     .join("");
   const imp = (m.importance || [])
-    .map((f) => `<li>${esc(f.feature)}</li>`).join("");
+    .map((f) => {
+      const label = t(`feature.${f.feature}`);
+      return `<li>${esc(label.startsWith("feature.") ? f.feature : label)}</li>`;
+    }).join("");
 
   $("about-body").innerHTML = `${t("about.body", { imp })}
     <table class="val-table">

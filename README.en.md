@@ -13,12 +13,12 @@ sessions. Every probability comes from 20,000 simulated races, so they always ag
 a championship outlook for the rest of the season, "what if" scenarios and a track record in which the app scores
 its own earlier predictions.
 
-Under the hood: Python, Flask and scikit-learn, with a frontend in plain HTML, CSS and JavaScript — no framework and
+Under the hood: Python, Flask and scikit-learn, with a frontend in plain HTML, CSS and JavaScript - no framework and
 no build step. Data is fetched automatically from public sources (Jolpica-F1, OpenF1, FastF1, Open-Meteo), and the
 app keeps an eye on the calendar in the background, downloads results and retrains the model after every race. The
 interface is available in eight languages.
 
-![Race Predictor home page: the Sepang circuit, race conditions and the expected starting grid](docs/screenshots/home.png)
+![Race Predictor home page: the Yas Marina circuit, race conditions and the expected starting grid](docs/screenshots/home.png)
 
 ## Who it is for
 
@@ -27,7 +27,7 @@ interface is available in eight languages.
 - **People learning data science** who are looking for an honestly validated model on time-series data: no leakage
   from the future, season-by-season validation and a comparison against a simple baseline. The full model write-up
   is in [`docs/model.md`](docs/model.md).
-- **Integrators** who want to pull predictions through the API — documentation in
+- **Integrators** who want to pull predictions through the API - documentation in
   [`docs/api-documentation.pdf`](docs/api-documentation.pdf).
 
 This is not a betting tool or betting advice. The model will not "outsmart" qualifying: in F1 the starting grid is
@@ -59,7 +59,7 @@ trains the model and validates it season by season.
 
 1. The app determines the starting grid: before qualifying an expected one (the median gap to pole over the last
    three qualifying sessions, blended with practice pace once practice has run), after qualifying the qualifying
-   result, and once OpenF1 publishes the official grid — the order including penalties.
+   result, and once OpenF1 publishes the official grid - the order including penalties.
 2. Three gradient boosting classifiers score every car: chance of a win, a podium and points.
 3. Each score is blended with how much a start from that grid slot has historically been worth. Before qualifying a
    separate model is used, trained on expected grids, which puts more weight on form and track history.
@@ -70,7 +70,7 @@ trains the model and validates it season by season.
 
 1. A week before the race the app records its first prediction in the track record.
 2. After practice (Friday) it records a new version with a grid that takes practice into account.
-3. After qualifying (Saturday) — a version with the qualifying result, and once penalties appear — with the official
+3. After qualifying (Saturday) - a version with the qualifying result, and once penalties appear - with the official
    grid.
 4. At the start of the race the prediction is frozen.
 5. After the race the sync downloads the result, retrains the model and scores every prediction version separately.
@@ -98,7 +98,7 @@ trains the model and validates it season by season.
 |---|---|---|---|
 | podium places hit | **60.0%** | 59.2% | 58.8% |
 | winner hit | **42.1%** | 37.1% | 35.9% |
-| podium different from the grid | 24% of races | 7% of races | — |
+| podium different from the grid | 24% of races | 7% of races | - |
 
 - **Tried and rejected**, because validation showed no improvement: continuity of team history across renames
   (e.g. Sauber → Audi), sprint results, safety car frequency as a model feature, monotonic constraints.
@@ -156,17 +156,17 @@ data sources and a trade mark disclaimer.
 
 | Starting grid | Predicted result |
 |---|---|
-| ![Sepang track map, race conditions and the expected starting grid with team colours](docs/screenshots/home.png) | ![Podium with chances and the full predicted order with explanations](docs/screenshots/results.png) |
+| ![Yas Marina track map, race conditions and the expected starting grid with team colours](docs/screenshots/home.png) | ![Podium with chances and the full predicted order with explanations](docs/screenshots/results.png) |
 
 | Championship outlook | "What if" scenario |
 |---|---|
-| ![Expected points, range and title chances for drivers and constructors](docs/screenshots/championship.png) | ![Grid changed by hand: Verstappen on pole, Russell in P10, labelled What-if grid](docs/screenshots/whatif.png) |
+| ![Expected points, range and title chances for drivers and constructors](docs/screenshots/championship.png) | ![Grid changed by hand: Russell moved from P3 to P10, labelled What-if grid](docs/screenshots/whatif.png) |
 
 | Past race, light theme | How it works |
 |---|---|
 | ![Baku prediction from the day before the race next to the actual results](docs/screenshots/backtest-light.png) | ![Season-by-season validation and the track record](docs/screenshots/about.png) |
 
-| Phone — start | Phone — result |
+| Phone - start | Phone - result |
 |---|---|
 | ![Phone view: header, language picker, track and the sticky Predict the podium button](docs/screenshots/mobile-home.png) | ![Phone view: podium and finishing order](docs/screenshots/mobile-results.png) |
 
@@ -174,7 +174,7 @@ data sources and a trade mark disclaimer.
 |---|---|
 | ![Privacy policy with the header, language picker and footer](docs/screenshots/privacy.png) | ![Off the track 404 page with a button back to the predictions](docs/screenshots/notfound.png) |
 
-The screenshots show the real 2026 season as of 1 October 2026 (before the Grand Prix at Sepang).
+The screenshots show the real 2026 season as of 1 December 2026 (before the Abu Dhabi Grand Prix).
 
 ## Getting started
 
@@ -298,7 +298,7 @@ until the data or the model changes. The first prediction of an already-run race
 model and saves it in `models/backtest/`; later ones are instant. Downloaded data is cached, so a sync only fetches
 the current season.
 
-## Licences and disclaimers — before publishing
+## Licences and disclaimers - before publishing
 
 - **Formula 1, F1 and team names** are trade marks of their owners. The app uses no official F1 logos, photos or
   fonts; team colours are used only to tell teams apart. It is not affiliated with Formula One Group or the FIA.
@@ -307,9 +307,9 @@ the current season.
   [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits). Check the current terms of each one before any
   commercial use.
 - **The privacy policy and terms of use** contain placeholders (`[OPERATOR NAME]`, `[CONTACT EMAIL]`, `[COUNTRY]`,
-  `[HOSTING PROVIDER]`) — fill them in via `.env` (see *Configuration*). The texts describe the app as it is now; if
+  `[HOSTING PROVIDER]`) - fill them in via `.env` (see *Configuration*). The texts describe the app as it is now; if
   you add analytics, cookies or forms, they must be updated. It is worth having a lawyer review them before
-  publishing — they are a solid starting point, not legal advice.
+  publishing - they are a solid starting point, not legal advice.
 - **The Titillium Web font** is licensed under the SIL Open Font License; the licence file sits next to the fonts
   (`static/fonts/OFL.txt`, `branding/fonts/OFL.txt`).
 - The MIT license covers only the code in this repository. It does not cover data from external sources, F1 names
@@ -318,9 +318,9 @@ the current season.
 ## Documentation
 
 - [`README.md`](README.md) - this document in Polish.
-- [`docs/api-documentation.pdf`](docs/api-documentation.pdf) — every endpoint: parameters, request and response
+- [`docs/api-documentation.pdf`](docs/api-documentation.pdf) - every endpoint: parameters, request and response
   examples, error codes.
-- [`docs/model.md`](docs/model.md) — data sources, every feature, training, validation, rejected experiments, race
+- [`docs/model.md`](docs/model.md) - data sources, every feature, training, validation, rejected experiments, race
   simulation, calendar logic and the model's limits.
 
 ## License

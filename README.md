@@ -16,7 +16,7 @@ Pod spodem: Python, Flask i scikit-learn, a frontend w czystym HTML, CSS i JavaS
 budowania. Dane pobierają się same z publicznych źródeł (Jolpica-F1, OpenF1, FastF1, Open-Meteo), a aplikacja
 w tle pilnuje kalendarza, pobiera wyniki i douczy model po każdym wyścigu. Interfejs jest w ośmiu językach.
 
-![Strona główna Race Predictor: tor Sepang, warunki wyścigu i przewidywane pola startowe](docs/screenshots/home.png)
+![Strona główna Race Predictor: tor Yas Marina, warunki wyścigu i przewidywane pola startowe](docs/screenshots/home.png)
 
 ## Dla kogo
 
@@ -25,7 +25,7 @@ w tle pilnuje kalendarza, pobiera wyniki i douczy model po każdym wyścigu. Int
 - **Dla osób uczących się data science**, które szukają uczciwie zwalidowanego modelu na danych czasowych:
   bez przecieków z przyszłości, z walidacją sezon po sezonie i porównaniem z prostym punktem odniesienia.
   Pełny opis modelu jest w [`docs/model.md`](docs/model.md).
-- **Dla integratorów**, którzy chcą pobierać predykcje przez API — dokumentacja w
+- **Dla integratorów**, którzy chcą pobierać predykcje przez API - dokumentacja w
   [`docs/api-documentation.pdf`](docs/api-documentation.pdf).
 
 Nie jest to narzędzie bukmacherskie ani porada do zakładów. Model nie „przechytrzy” kwalifikacji: w F1 pole
@@ -57,7 +57,7 @@ chronologicznie i dla każdego bolidu w każdym wyścigu buduje 72 cechy z tego,
 
 1. Aplikacja ustala pola startowe: przed kwalifikacjami przewidywane (mediana straty do pole z trzech ostatnich
    kwalifikacji, po treningach połączona z tempem z treningów), po kwalifikacjach ich wynik, a gdy OpenF1 opublikuje
-   oficjalny grid — kolejność z karami.
+   oficjalny grid - kolejność z karami.
 2. Trzy klasyfikatory gradient boosting oceniają każdy bolid: szansa na wygraną, podium i punkty.
 3. Każda ocena jest łączona z tym, ile historycznie był wart start z danego pola. Przed kwalifikacjami działa osobny
    model, trenowany na przewidywanych gridach, który mocniej waży formę i historię toru.
@@ -68,7 +68,7 @@ chronologicznie i dla każdego bolidu w każdym wyścigu buduje 72 cechy z tego,
 
 1. Tydzień przed wyścigiem aplikacja zapisuje pierwszą predykcję w historii trafności.
 2. Po treningach (piątek) zapisuje nową wersję z gridem uwzględniającym treningi.
-3. Po kwalifikacjach (sobota) — wersję z wynikiem kwalifikacji, a gdy pojawią się kary — z oficjalnym gridem.
+3. Po kwalifikacjach (sobota) - wersję z wynikiem kwalifikacji, a gdy pojawią się kary - z oficjalnym gridem.
 4. W chwili startu predykcja zostaje zamrożona.
 5. Po wyścigu synchronizacja pobiera wynik, douczy model i ocenia każdą wersję predykcji osobno.
 
@@ -95,7 +95,7 @@ chronologicznie i dla każdego bolidu w każdym wyścigu buduje 72 cechy z tego,
 |---|---|---|---|
 | trafione miejsca na podium | **60,0%** | 59,2% | 58,8% |
 | trafiony zwycięzca | **42,1%** | 37,1% | 35,9% |
-| podium inne niż na gridzie | 24% wyścigów | 7% wyścigów | — |
+| podium inne niż na gridzie | 24% wyścigów | 7% wyścigów | - |
 
 - **Sprawdzone i odrzucone**, bo walidacja nie pokazała poprawy: ciągłość historii zespołów po zmianie nazwy
   (np. Sauber → Audi), wyniki sprintów, częstość safety cara jako cecha modelu, ograniczenia monotoniczne.
@@ -153,17 +153,17 @@ mają wspólny nagłówek z wyborem języka i motywu oraz stopkę z linkami do p
 
 | Pola startowe | Przewidywany wynik |
 |---|---|
-| ![Mapa toru Sepang, warunki wyścigu i przewidywane pola startowe z kolorami zespołów](docs/screenshots/home.png) | ![Podium z szansami i pełna przewidywana kolejność z uzasadnieniami](docs/screenshots/results.png) |
+| ![Mapa toru Yas Marina, warunki wyścigu i przewidywane pola startowe z kolorami zespołów](docs/screenshots/home.png) | ![Podium z szansami i pełna przewidywana kolejność z uzasadnieniami](docs/screenshots/results.png) |
 
 | Prognoza mistrzostw | Scenariusz „co jeśli” |
 |---|---|
-| ![Oczekiwane punkty, zakres i szanse na tytuł kierowców i konstruktorów](docs/screenshots/championship.png) | ![Grid zmieniony ręcznie: Verstappen z pole position, Russell na P10, etykieta „What-if grid”](docs/screenshots/whatif.png) |
+| ![Oczekiwane punkty, zakres i szanse na tytuł kierowców i konstruktorów](docs/screenshots/championship.png) | ![Grid zmieniony ręcznie: Russell przesunięty z P3 na P10, etykieta „What-if grid”](docs/screenshots/whatif.png) |
 
 | Wyścig rozegrany, jasny motyw | Jak to działa |
 |---|---|
 | ![Predykcja Baku z dnia przed wyścigiem obok faktycznych wyników](docs/screenshots/backtest-light.png) | ![Walidacja sezon po sezonie i historia trafności](docs/screenshots/about.png) |
 
-| Telefon — start | Telefon — wynik |
+| Telefon - start | Telefon - wynik |
 |---|---|
 | ![Widok na telefonie: nagłówek, wybór języka, tor i przyklejony przycisk Predict the podium](docs/screenshots/mobile-home.png) | ![Widok na telefonie: podium i kolejność](docs/screenshots/mobile-results.png) |
 
@@ -172,7 +172,7 @@ mają wspólny nagłówek z wyborem języka i motywu oraz stopkę z linkami do p
 | ![Polityka prywatności z nagłówkiem, wyborem języka i stopką](docs/screenshots/privacy.png) | ![Strona 404 Off the track z przyciskiem powrotu do prognoz](docs/screenshots/notfound.png) |
 
 Zrzuty pokazują interfejs w wersji angielskiej (język zmienia się w nagłówku, dostępny jest też polski) i prawdziwy
-sezon 2026 w stanie na 1 października 2026 (przed Grand Prix w Sepang).
+sezon 2026 w stanie na 1 grudnia 2026 (przed Grand Prix Abu Zabi).
 
 ## Uruchomienie
 
@@ -296,7 +296,7 @@ dopóki nie zmienią się dane albo model. Predykcja wyścigu rozegranego za pie
 wyścigiem” i zapisuje go w `models/backtest/`, kolejne są natychmiastowe. Pobrane dane są w pamięci podręcznej,
 więc synchronizacja ściąga tylko bieżący sezon.
 
-## Licencje i zastrzeżenia — przed publikacją
+## Licencje i zastrzeżenia - przed publikacją
 
 - **Formuła 1, F1 i nazwy zespołów** są znakami towarowymi ich właścicieli. Aplikacja nie używa oficjalnych logo,
   zdjęć ani czcionek F1; kolory zespołów służą tylko do rozróżnienia. Nie jest powiązana z Formula One Group ani FIA.
@@ -305,9 +305,9 @@ więc synchronizacja ściąga tylko bieżący sezon.
   torów pochodzą z [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits). Przed komercyjnym użyciem
   sprawdź aktualne warunki każdego z nich.
 - **Polityka prywatności i regulamin** mają placeholdery (`[OPERATOR NAME]`, `[CONTACT EMAIL]`, `[COUNTRY]`,
-  `[HOSTING PROVIDER]`) — uzupełnij je w `.env` (patrz *Konfiguracja*). Teksty opisują aplikację w obecnym kształcie;
+  `[HOSTING PROVIDER]`) - uzupełnij je w `.env` (patrz *Konfiguracja*). Teksty opisują aplikację w obecnym kształcie;
   jeśli dodasz analitykę, cookies albo formularze, trzeba je zaktualizować. Przed publikacją warto, żeby przejrzał
-  je prawnik — to rzetelny punkt wyjścia, a nie porada prawna.
+  je prawnik - to rzetelny punkt wyjścia, a nie porada prawna.
 - **Czcionka Titillium Web** jest na licencji SIL Open Font License; plik licencji leży obok czcionek
   (`static/fonts/OFL.txt`, `branding/fonts/OFL.txt`).
 - Licencja MIT obejmuje tylko kod tego repozytorium. Nie obejmuje danych z zewnętrznych źródeł, nazw i znaków
@@ -316,9 +316,9 @@ więc synchronizacja ściąga tylko bieżący sezon.
 ## Dokumentacja
 
 - [`README.en.md`](README.en.md) - ten dokument po angielsku.
-- [`docs/api-documentation.pdf`](docs/api-documentation.pdf) — wszystkie endpointy: parametry, przykłady żądań i
+- [`docs/api-documentation.pdf`](docs/api-documentation.pdf) - wszystkie endpointy: parametry, przykłady żądań i
   odpowiedzi, kody błędów.
-- [`docs/model.md`](docs/model.md) — źródła danych, wszystkie cechy, trening, walidacja, odrzucone eksperymenty,
+- [`docs/model.md`](docs/model.md) - źródła danych, wszystkie cechy, trening, walidacja, odrzucone eksperymenty,
   symulacja wyścigu, logika kalendarza i ograniczenia modelu.
 
 ## Licencja
